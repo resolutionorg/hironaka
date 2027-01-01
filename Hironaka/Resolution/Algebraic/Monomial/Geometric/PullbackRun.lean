@@ -657,8 +657,7 @@ theorem realizeAux_pullback_of_surjective (L : List (Finset (Finset ℕ))) :
         obtain ⟨y₂, hy₂⟩ :=
           surjective_of_isIso (eqToHom (congrArg Scheme.IdealSheafData.blowUp hc)) y₁
         refine ⟨y₂, ?_⟩
-        change Scheme.Hom.blowUpMap h _ (eqToHom (congrArg Scheme.IdealSheafData.blowUp hc) y₂) = x'
-        rw [hy₂, hy₁]
+        rw [Scheme.Hom.comp_apply, hy₂, hy₁]
       have hρ₁ := blowUpPieces_refinesAlongW f g hρ hS hS' hS'S hlift hc
       have hR₁ : MonomialState.Refines
           (MonomialState.extendComp ρ (Φ'.toState n m hV') (Φ.toState n m hV) S'

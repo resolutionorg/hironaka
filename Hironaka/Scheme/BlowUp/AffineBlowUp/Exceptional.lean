@@ -117,8 +117,8 @@ theorem affineBlowUp.exists_generator_exceptionalIdeal_image_chart (a : I)
   have hψs : Function.Surjective ψ := e.symm.surjective
   have h1 : ((affineBlowUp.exceptionalIdeal I).comap j).ideal ⟨⊤, isAffineOpen_top _⟩ =
       ((affineBlowUp.exceptionalIdeal I).ideal ⟨j ''ᵁ ⊤, hW⟩).comap (j.appIso ⊤).inv.hom :=
-    Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion (affineBlowUp.exceptionalIdeal I) j ⟨⊤,
-        isAffineOpen_top _⟩
+    Scheme.IdealSheafData.ideal_comap_open (affineBlowUp.exceptionalIdeal I) j ⊤
+      (isAffineOpen_top _) hW
   rw [affineBlowUp.ideal_comap_exceptionalIdeal_chart_top, hψ] at h1
   refine ⟨ψ (affineBlowUp.chartGenerator I a),
     map_mem_nonZeroDivisors_of_ringEquiv e.symm

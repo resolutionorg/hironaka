@@ -8,6 +8,7 @@ module
 public import Hironaka.Scheme.BlowUp.Composite.ChartIdeal
 import Hironaka.Scheme.BlowUp.Composite
 import Hironaka.Scheme.BlowUp.Glue.GlobalCharts
+import Hironaka.Scheme.BlowUp.InverseImage
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
 /-!
@@ -128,7 +129,7 @@ theorem mem_chartIdeal_iff (z : affineBlowUpAlgebra (I.ideal U) c) :
         ((Scheme.ΓSpecIso (.of (affineBlowUpAlgebra (I.ideal U) c))).inv z) ∈
           L.ideal (chartOpen I U c) :=
   SetLike.ext_iff.mp
-    (ideal_comap_of_isOpenImmersion L (blowUp.chart I U c) ⟨⊤, isAffineOpen_top _⟩)
+    (ideal_comap_open L (blowUp.chart I U c) ⊤ (isAffineOpen_top _) (chartOpen I U c).2)
     ((Scheme.ΓSpecIso (.of (affineBlowUpAlgebra (I.ideal U) c))).inv z)
 
 /-- The pullback of `x` to the chart of `c` lies in `L` iff `algebraMap x` lies in the chart

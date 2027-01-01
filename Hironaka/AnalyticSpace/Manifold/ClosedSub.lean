@@ -300,8 +300,9 @@ theorem closedHom_comp_quotientι [IsManifold 𝓘(K, E) ω M] :
       ofManifoldHom (Subtype.val : Y → M) hY.contMDiff_val := by
   let _i := hY.chartedSpace
   have _j := hY.isManifold'
+  -- Through `x` itself: a plain `rfl` takes the kernel several seconds.
   exact hom_ext_baseFun (ContinuousLinearEquiv.refl K (Fin (n - c) → K)) ψ _ _
-    (funext fun _ => rfl)
+    (funext fun x => (rfl : _ = (x : M)).trans rfl)
 
 theorem isIso_closedHomAux_base :
     letI := hY.chartedSpace

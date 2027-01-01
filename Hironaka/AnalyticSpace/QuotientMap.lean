@@ -215,7 +215,8 @@ include h
 /-- The induced morphism commutes with the canonical morphisms: `map ≫ ι = ι' ≫ φ`. -/
 theorem map_comp_ι : map φ J' J h ≫ ι X J = ι X' J' ≫ φ := by
   apply LocallyRingedSpace.Hom.ext'
-  refine PresheafedSpace.ext _ _ rfl ?_
+  -- Pointwise: a plain `rfl` takes the kernel several seconds.
+  refine PresheafedSpace.ext _ _ (TopCat.ext fun _ => rfl) ?_
   refine NatTrans.ext (funext fun U => ?_)
   refine CommRingCat.hom_ext (RingHom.ext fun a => Subtype.ext (funext fun z' => ?_))
   change fiberMap φ J' J h z'.1 (Ideal.Quotient.mk _ (X.presheaf.germ (unop U) _ _ a)) =
