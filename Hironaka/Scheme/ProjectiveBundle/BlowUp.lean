@@ -240,8 +240,8 @@ theorem isClosedImmersion_blowUpToProjectiveBundle :
     (Arrow.isoMk (f := Arrow.mk (I.blowUpChart U))
       (g := Arrow.mk ((projectiveBundleGluingData I.toModules).cover.pullbackHom
         I.blowUpToProjectiveBundle U)) hsq.flip.isoPullback (Iso.refl _) (by
-      simp only [Scheme.Cover.pullbackHom, Iso.refl_hom]
-      exact hsq.flip.isoPullback_hom_snd))).mp this
+      simp only [Scheme.Cover.pullbackHom, Iso.refl_hom, Arrow.mk_hom]
+      exact hsq.flip.isoPullback_hom_snd.trans (Category.comp_id _).symm))).mp this
 
 end Scheme.IdealSheafData
 

@@ -289,19 +289,9 @@ theorem ker_projInitial_ideal_image_chart :
       (affineBlowUp.exceptionalIdeal (centerIdeal A n r)).ideal
         ⟨affineBlowUp.chart (centerIdeal A n r) a ''ᵁ ⊤,
           (isAffineOpen_top _).image_of_isOpenImmersion _⟩ := by
-  have hk := ideal_comap_of_isOpenImmersion (projInitial A n r hrn).ker
-    (affineBlowUp.chart (centerIdeal A n r) a) ⟨⊤, isAffineOpen_top _⟩
-  have he := ideal_comap_of_isOpenImmersion (affineBlowUp.exceptionalIdeal (centerIdeal A n r))
-    (affineBlowUp.chart (centerIdeal A n r) a) ⟨⊤, isAffineOpen_top _⟩
-  have hk' := (ideal_comap_ker_projInitial_chart_top A n r hrn a j hj ha).symm.trans hk
-  have he' :=
-    (affineBlowUp.ideal_comap_exceptionalIdeal_chart_top (centerIdeal A n r) a).symm.trans he
-  have hf : Function.Surjective ((affineBlowUp.chart (centerIdeal A n r) a).appIso ⊤).inv.hom :=
-    (ConcreteCategory.bijective_of_isIso _).2
-  ext x
-  obtain ⟨y, rfl⟩ := hf x
-  exact ((SetLike.ext_iff.mp hk' y).trans Ideal.mem_comap).symm.trans
-    ((SetLike.ext_iff.mp he' y).trans Ideal.mem_comap)
+  exact ideal_image_eq_of_ideal_comap_eq (affineBlowUp.chart (centerIdeal A n r) a) ⊤ _ _
+    ((ideal_comap_ker_projInitial_chart_top A n r hrn a j hj ha).trans
+      (affineBlowUp.ideal_comap_exceptionalIdeal_chart_top (centerIdeal A n r) a).symm)
 
 end Chart
 

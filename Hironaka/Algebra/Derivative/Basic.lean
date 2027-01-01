@@ -286,7 +286,7 @@ theorem D_le_derivative (hk : c.IsLinearOver k) (J : Ideal R) : c.D J ≤ deriva
 theorem Dpow_le_derivativeIter (hk : c.IsLinearOver k) (r : ℕ) (J : Ideal R) :
     c.Dpow r J ≤ derivativeIter k r J := by
   induction r with
-  | zero => exact le_rfl
+  | zero => rw [derivativeIter_zero]; exact le_rfl
   | succ r ih =>
     rw [RegularCoords.Dpow_succ, derivativeIter_succ]
     exact (c.D_mono ih).trans (D_le_derivative c hk _)
@@ -295,7 +295,7 @@ theorem Dpow_le_derivativeIter (hk : c.IsLinearOver k) (r : ℕ) (J : Ideal R) :
 theorem derivativeIter_eq_Dpow (hk : c.IsLinearOver k) (hs : c.SpansDerivations k) (r : ℕ)
     (J : Ideal R) : derivativeIter k r J = c.Dpow r J := by
   induction r with
-  | zero => rfl
+  | zero => rw [derivativeIter_zero]; rfl
   | succ r ih => rw [derivativeIter_succ, ih, RegularCoords.Dpow_succ, derivative_eq_D c hk hs]
 
 end Coords

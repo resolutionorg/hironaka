@@ -119,7 +119,8 @@ theorem pullbackStageHom_pushforward_heq_mk (T : BlowUpSequence Y) (j : Y ⟶ X)
   | nil _ => rfl
   | cons Y Z rest ih =>
     cases n with
-    | zero => rfl
+    -- Both sides are `j`. Going through it: a plain `rfl` takes the kernel several seconds.
+    | zero => exact (HEq.refl j : HEq _ j).trans (HEq.refl j)
     | succ n =>
       -- LHS: `(rest.pushforward ι₁).pullbackStageHom (blowUpMap j (Z.map j)) ⟨n, _⟩`
       -- RHS: `rest.pushforwardStageHom ι₁ ⟨n, _⟩`, with `ι₁ = pushforwardBlowUp j Z`

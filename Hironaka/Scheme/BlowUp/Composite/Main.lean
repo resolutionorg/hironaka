@@ -9,6 +9,7 @@ public import Hironaka.Scheme.BlowUp.Composite
 public import Hironaka.Scheme.BlowUp.Composite.Descend
 import Hironaka.Scheme.BlowUp.Composite.Bound
 import Hironaka.Scheme.BlowUp.Glue.GlobalCharts
+import Hironaka.Scheme.BlowUp.InverseImage
 import Hironaka.Scheme.BlowUp.InvertibleSheaf
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
@@ -83,7 +84,7 @@ theorem mem_ideal_chartOpen_iff (L : (blowUp I).IdealSheafData)
   (Eq.to_iff (congrArg (fun v => v ∈ L.ideal (chartOpen I U c))
     (Iso.hom_inv_id_apply ((blowUp.chart I U c).appIso ⊤) w).symm)).trans
     (SetLike.ext_iff.mp
-      (ideal_comap_of_isOpenImmersion L (blowUp.chart I U c) ⟨⊤, isAffineOpen_top _⟩) _).symm
+      (ideal_comap_open L (blowUp.chart I U c) ⊤ (isAffineOpen_top _) (chartOpen I U c).2) _).symm
 
 /-- An inequality of ideal sheaves on the blow-up, pulled back along the chart of `c`, gives the
 inequality of their ideals on the affine open `chart c ''ᵁ ⊤`. -/

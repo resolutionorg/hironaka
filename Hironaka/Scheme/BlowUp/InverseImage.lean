@@ -20,6 +20,8 @@ case (`ideal_comap_of_isOpenImmersion`) and the pushforward direction (`ideal_ma
 
 ## Main declarations
 
+* `ideal_comap_open`, `ideal_image_eq_of_ideal_comap_eq`: the open-immersion case, in the forms that
+  the charts of a blow-up use.
 * `ker_appTop_Spec_map`: the kernel of `Γ(Spec R) → Γ(Spec S)` induced by `φ : R → S` is `ker φ`
   transported along `ΓSpecIso`.
 * `comap_ofIdealTop_Spec_map` (the case `f = Spec.map φ`): the comap of the ideal sheaf of `I ⊆ R`
@@ -46,6 +48,23 @@ universe u
 open CategoryTheory Limits TensorProduct
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+
+/-- `ideal_comap_of_isOpenImmersion` with the open set and the two proofs that it and its image are
+affine as separate arguments. Use it where these proofs come in another form than in Mathlib's
+statement: matching the two forms inside a large goal can take the kernel several seconds. -/
+theorem ideal_comap_open {X Y : Scheme.{u}} (I : Y.IdealSheafData) (f : X ⟶ Y)
+    [IsOpenImmersion f] (V : X.Opens) (hV : IsAffineOpen V) (hW : IsAffineOpen (f ''ᵁ V)) :
+    (I.comap f).ideal ⟨V, hV⟩ = (I.ideal ⟨f ''ᵁ V, hW⟩).comap (f.appIso V).inv.hom :=
+  ideal_comap_of_isOpenImmersion I f ⟨V, hV⟩
+
+/-- Ideal sheaves that agree on `V` after the pullback along an open immersion `f` agree on the
+image of `V`. -/
+theorem ideal_image_eq_of_ideal_comap_eq {X Y : Scheme.{u}} {I J : Y.IdealSheafData} (f : X ⟶ Y)
+    [IsOpenImmersion f] (V : X.Opens) (hV : IsAffineOpen V) (hW : IsAffineOpen (f ''ᵁ V))
+    (h : (I.comap f).ideal ⟨V, hV⟩ = (J.comap f).ideal ⟨V, hV⟩) :
+    I.ideal ⟨f ''ᵁ V, hW⟩ = J.ideal ⟨f ''ᵁ V, hW⟩ := by
+  rw [ideal_comap_open I f V hV hW, ideal_comap_open J f V hV hW] at h
+  exact Ideal.comap_injective_of_surjective _ (ConcreteCategory.bijective_of_isIso _).2 h
 
 variable {R S : CommRingCat.{u}}
 
